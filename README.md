@@ -92,13 +92,14 @@ await page.goto(`${abp.ABP_RC_URL}/ghost/`);
 [angular-6-registration-login-example](https://angular-6-registration-login-example.stackblitz.io) alojado en StackBlitz (no la ABP, `url` de
 `vrt.config.json`), inicia el proyecto y toma una captura; llena el formulario con el nombre, el
 correo y la contraseña de `ABP_ADMIN_*`, toma otra captura y las compara con ResembleJS. Muestra cómo
-usar las credenciales del `.env` sin resolver las pruebas del proyecto. Guarda la imagen de diferencias y un `result-<navegador>.json` con
-`misMatchPercentage`, `diffBounds` y otros datos; `report` arma una página con las tres imágenes y el
-porcentaje.
+usar las credenciales del `.env` sin resolver las pruebas del proyecto. En la carpeta del navegador,
+en `test-results/`, guarda la imagen de diferencias, un `result-<navegador>.json` con
+`misMatchPercentage`, `diffBounds` y otros datos, y un `resultados.json` con un elemento de la misma
+forma que el de la [comparación del proyecto](#comparación-del-proyecto); `report` arma una página con
+las tres imágenes y el porcentaje.
 
 El ejemplo **no tiene aserciones**: siempre pasa y sirve para ver el flujo completo.
-`misMatchPercentage` (un texto: conviértanlo a número) es el porcentaje de diferencia que pide la
-[comparación del proyecto](#comparación-del-proyecto).
+`misMatchPercentage` es un texto; el ejemplo lo convierte a número para `resultados.json`.
 
 ## Comparación del proyecto
 
@@ -134,9 +135,11 @@ screenshots/
 ```
 
 `porcentaje` es la diferencia entre las dos capturas, de 0 a 100, y `base`, `rc` y `diferencias` son
-las rutas de las tres imágenes, relativas a `screenshots/reporte/`. `index.html` muestra, para cada
-paso, las tres imágenes y el porcentaje, agrupados por herramienta y escenario. El ejemplo incluido
-no hace esta comparación: el script `test` de `package.json` es el que la debe ejecutar.
+las rutas de las tres imágenes, relativas a `screenshots/reporte/`. Si las dos capturas son
+idénticas, `porcentaje` es 0 y `diferencias` puede ser `null`. `index.html` muestra, para cada
+paso, las imágenes y el porcentaje, agrupados por herramienta y escenario. El ejemplo incluido
+compara dos capturas de otra página: el script `test` de `package.json` es el que debe ejecutar la
+comparación del proyecto.
 
 ## Sobre `canvas`
 
