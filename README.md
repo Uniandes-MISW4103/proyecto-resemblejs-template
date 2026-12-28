@@ -96,9 +96,47 @@ usar las credenciales del `.env` sin resolver las pruebas del proyecto. Guarda l
 `misMatchPercentage`, `diffBounds` y otros datos; `report` arma una página con las tres imágenes y el
 porcentaje.
 
-El ejemplo **no tiene aserciones**: siempre pasa y sirve para ver el flujo completo. En sus pruebas
-usen `misMatchPercentage` para decidir si hay una regresión, y comparen la misma página en las dos
-versiones de la aplicación (`ABP_URL` y `ABP_RC_URL`).
+El ejemplo **no tiene aserciones**: siempre pasa y sirve para ver el flujo completo.
+`misMatchPercentage` (un texto: conviértanlo a número) es el porcentaje de diferencia que pide la
+[comparación del proyecto](#comparación-del-proyecto).
+
+## Comparación del proyecto
+
+En el proyecto, los escenarios E2E toman una captura después de cada paso en las dos versiones de la
+aplicación, y `npm run resemblejs:test`, desde la raíz del repositorio y sin intervención manual, las
+compara. Todo queda en la carpeta `screenshots/` de la raíz del repositorio, que está en el
+`.gitignore`:
+
+```plaintext
+screenshots/
+├── base/<herramienta>/ESC-##/NN.png   # captura del paso NN en la versión base
+├── rc/<herramienta>/ESC-##/NN.png     # captura del mismo paso en la versión rc
+└── reporte/
+    ├── index.html                     # reporte de la comparación
+    └── resultados.json                # un elemento por paso comparado
+```
+
+`<herramienta>` es el módulo E2E que tomó la captura (`cypress`, `playwright`, `puppeteer` o
+`kraken`). `resultados.json` es una lista con un elemento por paso comparado:
+
+```json
+[
+  {
+    "herramienta": "kraken",
+    "escenario": "ESC-21",
+    "paso": 3,
+    "porcentaje": 12.5,
+    "base": "../base/kraken/ESC-21/03.png",
+    "rc": "../rc/kraken/ESC-21/03.png",
+    "diferencias": "kraken/ESC-21/03.png"
+  }
+]
+```
+
+`porcentaje` es la diferencia entre las dos capturas, de 0 a 100, y `base`, `rc` y `diferencias` son
+las rutas de las tres imágenes, relativas a `screenshots/reporte/`. `index.html` muestra, para cada
+paso, las tres imágenes y el porcentaje, agrupados por herramienta y escenario. El ejemplo incluido
+no hace esta comparación: el script `test` de `package.json` es el que la debe ejecutar.
 
 ## Sobre `canvas`
 
