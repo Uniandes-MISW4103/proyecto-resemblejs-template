@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
-/* Application under test settings, read from the repository's .env (see abp.cjs). */
+/* Application under test settings, read from the repository's .env and .env.sesion (see abp.cjs). */
 import abp from './abp.cjs';
 
 /**
