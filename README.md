@@ -77,6 +77,10 @@ import abp from "../abp.cjs";
 await page.goto(`${abp.ABP_RC_URL}/ghost/`);
 ```
 
+Las llaves propias del equipo (por ejemplo, `DIN_KEY` y `ALE_SEED`, de la generación de datos) van
+en `.env.secrets`, en la raíz del repositorio: no se versiona, y `abp.cjs` lo carga en las variables
+de entorno si existe.
+
 - **`playwright.config.js`**: `use.baseURL` es `ABP_URL`, la versión base de la aplicación
   (`page.goto("/ghost/")`); `outputDir` es `./test-results`; solo se usa Chromium.
 - **`vrt.config.json`**:
