@@ -50,7 +50,7 @@ capturas `before-*.png`, `after-*.png` y la diferencia `compare-*.png`.
 misw-4103-resemblejs/
 ├── .nvmrc
 ├── package.json
-├── abp.cjs                # lee la configuración de la aplicación bajo pruebas (.env)
+├── abp.cjs                # lee la configuración de la aplicación bajo pruebas (.env y .env.sesion)
 ├── playwright.config.js   # configuración de Playwright Test
 ├── vrt.config.json        # página del ejemplo y opciones de ResembleJS
 ├── index.js               # genera el reporte HTML de imágenes
@@ -64,18 +64,23 @@ misw-4103-resemblejs/
 
 ## Configuración
 
-La URL de las dos versiones y el administrador de la aplicación bajo pruebas (ABP) están en el
-archivo `.env` de la raíz del repositorio, el mismo que usa `npm run abp:up` para desplegar Ghost. No
-los copien en el módulo: `abp.cjs` lee ese archivo. Las variables disponibles son `ABP_URL` (versión
-base), `ABP_RC_URL` (versión nueva), `ABP_ADMIN_NAME`, `ABP_ADMIN_EMAIL` y `ABP_ADMIN_PASSWORD`. Una
-variable de entorno con el mismo nombre tiene prioridad sobre el `.env`; fuera de un repositorio del
-proyecto (sin `.env`) se usan los valores por defecto de `abp.cjs`. Las pruebas importan las variables así:
+La URL de las dos versiones de la aplicación bajo pruebas (ABP) está en el archivo `.env` de la raíz
+del repositorio, y su administrador, en `.env.sesion`, los mismos que usa `npm run abp:up` para
+desplegar Ghost. No los copien en el módulo: `abp.cjs` lee esos archivos. Las variables disponibles
+son `ABP_URL` (versión base), `ABP_RC_URL` (versión nueva), `ABP_ADMIN_NAME`, `ABP_ADMIN_EMAIL` y
+`ABP_ADMIN_PASSWORD`. Una variable de entorno con el mismo nombre tiene prioridad sobre esos
+archivos; fuera de un repositorio del proyecto (sin `.env` ni `.env.sesion`) se usan los valores por
+defecto de `abp.cjs`. Las pruebas importan las variables así:
 
 ```javascript
 import abp from "../abp.cjs";
 
 await page.goto(`${abp.ABP_RC_URL}/ghost/`);
 ```
+
+Las llaves propias del equipo (por ejemplo, `DIN_KEY` y `ALE_SEED`, de la generación de datos) van
+en `.env.secrets`, en la raíz del repositorio: no se versiona, y `abp.cjs` lo carga en las variables
+de entorno si existe.
 
 - **`playwright.config.js`**: `use.baseURL` es `ABP_URL`, la versión base de la aplicación
   (`page.goto("/ghost/")`); `outputDir` es `./test-results`; solo se usa Chromium.
@@ -92,7 +97,7 @@ await page.goto(`${abp.ABP_RC_URL}/ghost/`);
 [angular-6-registration-login-example](https://angular-6-registration-login-example.stackblitz.io) alojado en StackBlitz (no la ABP, `url` de
 `vrt.config.json`), inicia el proyecto y toma una captura; llena el formulario con el nombre, el
 correo y la contraseña de `ABP_ADMIN_*`, toma otra captura y las compara con ResembleJS. Muestra cómo
-usar las credenciales del `.env` sin resolver las pruebas del proyecto. En la carpeta del navegador,
+usar las credenciales de `.env.sesion` sin resolver las pruebas del proyecto. En la carpeta del navegador,
 en `test-results/`, guarda la imagen de diferencias, un `result-<navegador>.json` con
 `misMatchPercentage`, `diffBounds` y otros datos, y un `resultados.json` con un elemento de la misma
 forma que el de la [comparación del proyecto](#comparación-del-proyecto); `report` arma una página con

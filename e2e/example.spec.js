@@ -10,8 +10,9 @@ const require = createRequire(import.meta.url);
 const compareImages = require("resemblejs/compareImages");
 
 // Example on an external demo (not the application under test): the registration page before and
-// after filling it with the administrator credentials of the repository's .env. In the project,
-// compare the same page in the two versions of the application (abp.ABP_URL and abp.ABP_RC_URL).
+// after filling it with the administrator credentials of the repository's .env.sesion. In the
+// project, compare the same page in the two versions of the application (abp.ABP_URL and
+// abp.ABP_RC_URL).
 const { url: PAGE_URL, options } = vrtConfig;
 const [firstName, ...lastName] = abp.ABP_ADMIN_NAME.split(" ");
 
