@@ -1,5 +1,6 @@
 import { test } from "@playwright/test";
 import fs from "fs";
+import path from "path";
 import { PNG } from "pngjs";
 import { createRequire } from "module";
 import vrtConfig from "../vrt.config.json" with { type: "json" };
@@ -55,6 +56,19 @@ test.describe("registration", () => {
 
     fs.writeFileSync(comparePath, data.getBuffer());
     fs.writeFileSync(resultPath, JSON.stringify(resultData, null, 2));
+
+    // The same shape as screenshots/reporte/resultados.json in the project (see the README), with the
+    // paths relative to this folder.
+    const result = {
+      herramienta: "ejemplo",
+      escenario: "registro",
+      paso: 1,
+      porcentaje: Number(data.misMatchPercentage),
+      base: path.basename(beforePath),
+      rc: path.basename(afterPath),
+      diferencias: path.basename(comparePath),
+    };
+    fs.writeFileSync(path.join(path.dirname(comparePath), "resultados.json"), JSON.stringify([result], null, 2));
   });
 
   test.afterAll(async ({ browserName }) => {
